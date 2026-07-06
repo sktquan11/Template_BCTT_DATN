@@ -1,7 +1,12 @@
 \UnnumberedChapter{LỜI MỞ ĐẦU}
 
-Trong bối cảnh công nghệ thông tin ngày càng phát triển, việc tham gia thực tập tại doanh nghiệp giúp sinh viên có cơ hội vận dụng kiến thức đã học vào thực tiễn, đồng thời rèn luyện kỹ năng nghề nghiệp và tác phong làm việc chuyên nghiệp.
+Trong kỷ nguyên số hóa và sự bùng nổ của các nền tảng truyền thông, việc chia sẻ dữ liệu hình ảnh qua không gian mạng đã trở thành một nhu cầu thiết yếu trong mọi hoạt động kinh tế, xã hội và học thuật. Tuy nhiên, đi kèm với sự tiện lợi đó là những thách thức to lớn về mặt an toàn bảo mật thông tin (ATBMTT), đặc biệt là nguy cơ rò rỉ dữ liệu nhạy cảm, vi phạm bản quyền và sao chép trái phép tài sản trí tuệ. Trước thực trạng đó, việc xây dựng các cơ chế chia sẻ hình ảnh an toàn, có khả năng định danh và truy vết nguồn gốc người dùng là một yêu cầu vô cùng cấp thiết.
 
-Báo cáo này trình bày quá trình thực tập của sinh viên tại đơn vị thực tập, bao gồm thông tin về doanh nghiệp, vị trí thực tập, nội dung công việc đã thực hiện, kết quả đạt được, những kỹ năng đã rèn luyện và các bài học kinh nghiệm thu nhận được sau quá trình thực tập.
+Nhằm giải quyết bài toán trên, nhóm 09 đã nghiên cứu và phát triển đề tài \textbf{"\TenBaoCao"}. Hệ thống được thiết kế dựa trên nguyên lý phòng thủ chiều sâu (Defense-in-Depth), kết hợp chặt chẽ giữa các giải pháp an toàn tầng ứng dụng (Client-side validation, ORM chống SQL Injection) và kỹ thuật đóng dấu bản quyền động (Text Watermark) dựa trên thông tin định danh của người dùng đang đăng nhập hệ thống. Điều này không chỉ đảm bảo tính bí mật (Confidentiality) mà còn củng cố tính toàn vẹn (Integrity) và khả năng chống chối bỏ của dữ liệu trong môi trường trao đổi trực tuyến.
 
-Mục tiêu của báo cáo là tổng hợp, đánh giá và phản ánh quá trình thực tập một cách có hệ thống, từ đó giúp sinh viên nhìn nhận rõ hơn về năng lực bản thân, định hướng nghề nghiệp và những nội dung cần tiếp tục hoàn thiện trong thời gian tới.
+Báo cáo bài tập lớn của nhóm được kết cấu thành 3 chương nội dung chính như sau:
+\begin{itemize}
+    \item \textbf{Chương 1: Tổng quan về đề tài và cơ sở lý thuyết} – Trình bày lý do chọn đề tài, mục tiêu nghiên cứu và các kiến thức nền tảng về an toàn bảo mật thông tin.
+    \item \textbf{Chương 2: Phân tích thiết kế hệ thống và giải pháp bảo mật} – Mô tả kiến trúc hệ thống, sơ đồ Use Case, luồng dữ liệu đóng dấu bản quyền và thiết kế các ca kiểm thử thực nghiệm (Test Cases).
+    \item \textbf{Chương 3: Cài đặt và đánh giá an toàn hệ thống} – Minh chứng kết quả thực nghiệm thông qua giao diện thực tế của ứng dụng Flask, phân tích khả năng tự vệ trước các lỗ hổng bảo mật và đưa ra hướng phát triển trong tương lai.
+\end{itemize}

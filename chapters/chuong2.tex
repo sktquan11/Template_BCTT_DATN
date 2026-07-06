@@ -1,59 +1,46 @@
-\chapter{NỘI DUNG THỰC TẬP}
+\chapter{PHÂN TÍCH THIẾT KẾ HỆ THỐNG VÀ GIẢI PHÁP BẢO MẬT}
 
-\textit{Lưu ý: Sinh viên cần cập nhật báo cáo theo từng tuần dựa trên công việc thực tế đã thực hiện.}
+\section{Yêu cầu chức năng và Thiết kế kiến trúc hệ thống}
 
-\section{Mô tả công việc thực tập}
-
-Sinh viên mô tả tổng quan công việc được giao trong thời gian thực tập, bao gồm mục tiêu công việc, phạm vi công việc, công cụ sử dụng và sản phẩm/kết quả cần đạt được.
-
-\section{Công việc thực tập}
-
-Sinh viên trình bày chi tiết các nhóm công việc đã thực hiện. Ví dụ:
-
+\subsection{Sơ đồ Use Case tổng quát}
+Hệ thống \textbf{"Secure Watermarked Image Sharing"} phục vụ hai đối tượng chính tương tác với hệ thống:
 \begin{itemize}
-    \item Tìm hiểu quy trình phát triển phần mềm tại doanh nghiệp.
-    \item Cài đặt môi trường phát triển.
-    \item Tìm hiểu tài liệu yêu cầu, tài liệu thiết kế hoặc mã nguồn.
-    \item Tham gia xây dựng, kiểm thử hoặc bảo trì một chức năng cụ thể.
-    \item Viết tài liệu hướng dẫn sử dụng hoặc tài liệu kỹ thuật.
+    \item \textbf{Người dùng hệ thống (User):} Thực hiện đăng nhập, tham gia phòng chat trực tuyến, tải lên hình ảnh gốc, xem ảnh đã xử lý đóng dấu và gửi ảnh mã hóa an toàn vào luồng chat.
+    \item \textbf{Hệ thống (System/Server Flask):} Tiếp nhận yêu cầu, xác thực tài khoản, tự động xử lý đóng dấu bản quyền động dựa trên Session, mã hóa luồng truyền và kết xuất dữ liệu an toàn.
 \end{itemize}
 
-\section{Chi tiết nhật ký thực tập}
+\subsection{Luồng xử lý đóng dấu bản quyền hình ảnh (Watermarking Workflow)}
+Khi người dùng tải lên một tệp tin hình ảnh thông qua giao diện phòng chat, hệ thống sẽ xử lý qua các bước nghiêm ngặt sau:
+\begin{enumerate}
+    \item \textbf{Bước 1 (Xác thực quyền):} Server Flask kiểm tra phiên làm việc (Session) của người dùng. Nếu hợp lệ, lấy ra thông tin định danh (Username).
+    \item \textbf{Bước 2 (Đóng dấu động):} Sử dụng thư viện Pillow để tạo một lớp layer chữ mờ, tự động chèn các chuỗi văn bản chéo lặp lại trải đều khắp ma trận điểm ảnh với nội dung: \texttt{"Bản quyền: [Username]"}.
+    \item \textbf{Bước 3 (Mã hóa và Lưu trữ):} Tệp tin sau khi đóng dấu được lưu cục bộ tại vùng nhớ an toàn trên Server. Đồng thời, hệ thống phát đi thông báo mã hóa \texttt{"[Bạn đã gửi một ảnh mã hóa an toàn]"} vào kênh chat chung để bảo vệ tính bí mật.
+\end{enumerate}
 
-Sinh viên có thể trình bày nhật ký thực tập theo bảng dưới đây.
+\section{Thiết kế các ca kiểm thử bảo mật thực nghiệm (Test Cases)}
+Để chứng minh hệ thống vận hành đúng nguyên lý Phòng thủ chiều sâu và đáp ứng các tiêu chuẩn an toàn thông tin, nhóm thực hiện thiết kế và chạy thực nghiệm 5 ca kiểm thử cốt lõi dưới đây:
 
-\begin{longtable}{|c|p{3cm}|p{6cm}|p{4cm}|}
-\caption{Nhật ký thực tập}
-\label{tab:nhat-ky-thuc-tap} \\
+\begin{longtable}{|c|>{\raggedright\arraybackslash}p{2.8cm}|>{\raggedright\arraybackslash}p{2.2cm}|>{\raggedright\arraybackslash}p{4.2cm}|>{\raggedright\arraybackslash}p{4.8cm}|}
+\caption{Các ca kiểm thử bảo mật thực nghiệm của hệ thống}
+\label{tab:cac-ca-kiem-thu} \\
 \hline
-\textbf{Tuần} & \textbf{Thời gian} & \textbf{Nội dung công việc} & \textbf{Kết quả đạt được} \\
+\textbf{STT} & \textbf{Tên ca kiểm thử} & \textbf{Bộ phận test} & \textbf{Dữ liệu đầu vào (Input)} & \textbf{Kết quả mong đợi (Expected Output)} \\
 \hline
 \endfirsthead
 
 \hline
-\textbf{Tuần} & \textbf{Thời gian} & \textbf{Nội dung công việc} & \textbf{Kết quả đạt được} \\
+\textbf{STT} & \textbf{Tên ca kiểm thử} & \textbf{Bộ phận test} & \textbf{Dữ liệu đầu vào (Input)} & \textbf{Kết quả mong đợi (Expected Output)} \\
 \hline
 \endhead
 
-1 & Từ ngày ... đến ngày ...
-& Tìm hiểu doanh nghiệp, phòng ban thực tập, quy trình làm việc.
-& Nắm được cơ cấu tổ chức, nội quy và công việc được giao. \\
-\hline
+\textbf{TC-01} & Kiểm thử xác thực phía Client bằng thư viện & Màn hình \texttt{login.html} & Để trống trường "Tên đăng nhập" hoặc "Mật khẩu" rồi bấm đăng nhập. & Thư viện \texttt{jquery.validate.js} tự động chặn request không cho gửi về Server, hiển thị cảnh báo đỏ tại chỗ. \\ \hline
 
-2 & Từ ngày ... đến ngày ...
-& Cài đặt môi trường làm việc, tìm hiểu công nghệ sử dụng trong dự án.
-& Cài đặt thành công môi trường, chạy thử dự án mẫu. \\
-\hline
+\textbf{TC-02} & Tấn công SQL Injection vào Form đăng nhập & Màn hình \texttt{login.html} (Ô tài khoản) & Nhập chuỗi mã độc: \texttt{' OR '1'='1} & Hệ thống sử dụng ORM \texttt{Flask-SQLAlchemy} tự động băm/escape câu lệnh, đăng nhập thất bại. \\ \hline
 
-3 & Từ ngày ... đến ngày ...
-& Tham gia thực hiện một số nhiệm vụ được giao trong dự án.
-& Hoàn thành các công việc theo yêu cầu của người hướng dẫn. \\
-\hline
+\textbf{TC-03} & Tấn công XSS qua Kênh Chat & Màn hình \texttt{chat.html} (Khung nhắn tin) & Gửi tin nhắn chứa các chuỗi ký tự hoặc thẻ mã độc Script tấn công thử nghiệm. & Bộ sinh mẫu \texttt{Jinja2} tự động escape các ký tự đặc biệt thành chuỗi thuần túy, triệt tiêu mã độc. \\ \hline
 
-4 & Từ ngày ... đến ngày ...
-& Kiểm thử, chỉnh sửa lỗi, hoàn thiện tài liệu hoặc báo cáo kết quả.
-& Hoàn thiện sản phẩm/công việc được giao. \\
-\hline
+\textbf{TC-04} & Kiểm thử Tính bí mật của dữ liệu hình ảnh & Đường dẫn URL chứa tệp ảnh trên Server & Khách vãng lai chưa đăng nhập cố tình truy cập trực tiếp URL của ảnh gốc. & Hệ thống kiểm tra Session của Flask, từ chối quyền truy cập và điều hướng người dùng về trang \texttt{login.html}. \\ \hline
 
+\textbf{TC-05} & Kiểm thử Tính toàn vẹn của module đóng dấu & Module xử lý đồ họa nâng cao & Tải lên file ảnh gốc và nhận diện tài khoản đang đăng nhập. & Xuất ra ảnh chứa các đường chữ chéo \texttt{"Bản quyền: [Username]"} mờ trải đều khắp bức ảnh bằng Pillow. \\ \hline
 \end{longtable}
-\Nguon{Sinh viên tổng hợp}
+\Nguon{Nhóm 09 tự xây dựng và thực nghiệm}

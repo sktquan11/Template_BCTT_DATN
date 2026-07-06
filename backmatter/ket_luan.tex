@@ -1,7 +1,21 @@
 \UnnumberedChapter{KẾT LUẬN}
 
-Quá trình thực tập tốt nghiệp đã giúp sinh viên có cơ hội tiếp cận môi trường làm việc thực tế, vận dụng kiến thức đã học vào các công việc chuyên môn và hiểu rõ hơn về yêu cầu của ngành Công nghệ thông tin trong doanh nghiệp.
+Đề tài \textbf{"Secure Watermarked Image Sharing"} của nhóm 09 đã hoàn thành đầy đủ các mục tiêu nghiên cứu, thiết kế và cài đặt thực nghiệm đề ra ban đầu. Dựa trên triết lý phòng thủ chiều sâu (Defense-in-Depth), hệ thống không chỉ cung cấp một giải pháp chia sẻ hình ảnh tiện lợi mà còn thiết lập các tầng rào chắn bảo mật vững chắc từ việc kiểm soát truy cập đầu vào cho đến khử độc dữ liệu luồng chat và cá nhân hóa dấu bản quyền động trên từng điểm ảnh.
 
-Bên cạnh những kết quả đạt được, sinh viên cũng nhận thấy một số hạn chế của bản thân như kinh nghiệm thực tế chưa nhiều, kỹ năng xử lý tình huống còn cần tiếp tục rèn luyện và khả năng làm việc với các hệ thống lớn cần được cải thiện thêm.
+\section*{Những kết quả đã đạt được}
+Thông qua quá trình thực hiện dự án, nhóm đã gặt hái được các kết quả cụ thể bao gồm:
+\begin{itemize}
+    \item \textbf{Về mặt lý thuyết:} Hệ thống hóa toàn bộ kiến trúc an toàn thông tin web, hiểu rõ cơ chế vận hành và phương pháp phòng chống các lỗ hổng nguy hiểm theo danh mục OWASP Top 10 (SQL Injection, XSS, Broken Access Control).
+    \item \textbf{Về mặt thực nghiệm:} Cài đặt thành công ứng dụng trên nền tảng Flask; tích hợp thành công module Pillow xử lý ảnh động theo Session người dùng thời gian thực và đạt trạng thái vượt qua (Passed) tuyệt đối trên toàn bộ 5 ca kiểm thử bảo mật cốt lõi.
+    \item \textbf{Về mặt tài liệu:} Hoàn thiện hệ thống tài liệu đặc tả và báo cáo kỹ thuật đồng bộ bằng công cụ LaTeX, đảm bảo tính trực quan, cấu trúc phân tầng khoa học và đúng quy định định dạng học thuật.
+\end{itemize}
 
-Trong thời gian tới, sinh viên cần tiếp tục học tập, rèn luyện kỹ năng chuyên môn, nâng cao khả năng tự học, kỹ năng làm việc nhóm và kỹ năng giải quyết vấn đề để đáp ứng tốt hơn yêu cầu công việc sau khi tốt nghiệp.
+\section*{Hướng phát triển trong tương lai}
+Mặc dù đã đạt được những thành công nhất định, hệ thống vẫn còn một số điểm cần cải tiến để ứng dụng thực tế tối ưu hơn. Trong giai đoạn tiếp theo, nhóm định hướng tập trung vào các giải pháp nâng cao bao gồm:
+\begin{enumerate}
+    \item Nghiên cứu triển khai cơ chế đóng dấu bản quyền ẩn (Steganography) dựa trên thuật toán giấu tin LSB (Least Significant Bit), giúp ẩn dấu định danh sâu vào các bit dữ liệu mà không làm thay đổi chất lượng hiển thị trực quan của ảnh gốc.
+    \item Tích hợp thêm tầng mã hóa bất đối xứng (RSA) hoặc mã hóa đối xứng (AES) để mã hóa trực tiếp tệp tin hình ảnh trước khi lưu trữ dưới cơ sở dữ liệu trên Server, đảm bảo tính bí mật tuyệt đối kể cả khi tầng quản trị database bị chiếm quyền kiểm soát.
+    \item Nâng cấp giao diện phòng chat theo kiến trúc thời gian thực bằng Socket.IO và tối ưu hóa hiệu năng xử lý ma trận điểm ảnh khi Server phải tiếp nhận nhiều yêu cầu tải ảnh lên cùng một thời điểm.
+\end{enumerate}
+
+Nhóm 09 xin chân thành cảm ơn Quý Thầy/Cô bộ môn đã định hướng và đưa ra những chỉ dẫn chuyên môn quý báu để nhóm có thể hoàn thành báo cáo này một cách tốt nhất!

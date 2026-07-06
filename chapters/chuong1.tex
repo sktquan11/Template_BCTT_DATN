@@ -1,59 +1,54 @@
-\chapter{TÌM HIỂU DOANH NGHIỆP}
+\chapter{TỔNG QUAN ĐỀ TÀI VÀ CƠ SỞ LÝ THUYẾT}
 
-\section{Giới thiệu tổng quan}
+\section{Tổng quan về đề tài Secure Watermarked Image Sharing}
 
-Sinh viên trình bày các nội dung sau:
+\subsection{Lý do chọn đề tài và tính cấp thiết}
+Trong kỷ nguyên số, dữ liệu hình ảnh (như tài liệu nội bộ, ảnh minh chứng, bản thiết kế tài sản trí tuệ) thường xuyên được chia sẻ qua mạng nội bộ hoặc các kênh chat công tác. Tuy nhiên, nếu không có cơ chế bảo vệ, các tệp tin này dễ dàng bị rò rỉ, chia sẻ trái phép hoặc bị đối tượng xấu chiếm đoạt quyền sở hữu. 
 
+Đề tài \textbf{"Secure Watermarked Image Sharing"} được nhóm 09 lựa chọn nhằm giải quyết triệt để bài toán này. Hệ thống không chỉ mã hóa dữ liệu khi truyền tải mà còn tự động nhúng thông tin định danh của người dùng (Username Session) trực tiếp lên điểm ảnh, giúp tối ưu hóa khả năng chống chối bỏ và truy vết nguồn gốc rò rỉ thông tin.
+
+\subsection{Mục tiêu và đối tượng nghiên cứu}
 \begin{itemize}
-    \item Lịch sử hình thành và phát triển của doanh nghiệp.
-    \item Tầm nhìn, sứ mệnh và giá trị cốt lõi.
-    \item Lĩnh vực hoạt động chính của doanh nghiệp.
-    \item Các sản phẩm, dịch vụ hoặc giải pháp công nghệ nổi bật.
+    \item \textbf{Mục tiêu nghiên cứu:} Nghiên cứu quy trình thiết kế phần mềm an toàn; xây dựng ứng dụng web Flask cho phép chia sẻ ảnh an toàn; tích hợp module tự động đóng dấu bản quyền động (Text Watermark) chống giả mạo.
+    \item \textbf{Đối tượng nghiên cứu:} Mô hình phòng thủ chiều sâu (Defense-in-Depth) trong bảo mật ứng dụng web; thư viện xử lý ảnh Pillow và các lỗ hổng OWASP phổ biến (SQL Injection, XSS, Broken Access Control).
 \end{itemize}
-
-Ví dụ trình bày logo của đơn vị:
 
 \begin{figure}[H]
     \centering
-    % Thay logo minh họa dưới đây bằng logo của doanh nghiệp thực tập.
-    \includegraphics[width=0.25\textwidth]{images/logo-dai-nam.png}
-    \caption{Logo đơn vị (hình minh họa)}
+    \includegraphics[width=0.4\textwidth]{images/logo-dai-nam.png}
+    \caption{Logo Trường Đại học Đại Nam (Đơn vị đào tạo và nghiên cứu)}
     \label{fig:logo-don-vi}
-    \Nguon{Trường Đại học Đại Nam}
 \end{figure}
 
-\section{Cơ cấu tổ chức}
+\section{Cơ sở lý thuyết về An toàn bảo mật thông tin}
 
-Sinh viên trình bày sơ đồ tổ chức của doanh nghiệp hoặc mô tả cơ cấu tổ chức bằng văn bản.
-
+\subsection{Mô hình an toàn thông tin CIA Triangle}
+Hệ thống chia sẻ ảnh của nhóm được thiết kế nghiêm ngặt nhằm đáp ứng ba trụ cột cốt lõi của mô hình CIA:
 \begin{itemize}
-    \item Các phòng ban chính trong doanh nghiệp.
-    \item Chức năng, nhiệm vụ của từng phòng ban.
-    \item Quy mô nhân sự.
-    \item Các công nghệ, nền tảng hoặc dịch vụ doanh nghiệp đang sử dụng.
+    \item \textbf{Tính bí mật (Confidentiality):} Đảm bảo chỉ những người dùng hợp lệ, đã qua xác thực (Session) mới có thể truy cập hệ thống và tệp tin ảnh, ngăn chặn triệt để hành vi truy cập trực tiếp qua URL tĩnh từ bên ngoài.
+    \item \textbf{Tính toàn vẹn (Integrity):} Dữ liệu hình ảnh được đóng dấu bản quyền cố định vào ma trận điểm ảnh trước khi lưu trữ hoặc truyền đi, ngăn chặn hành vi chỉnh sửa nội dung trái phép mà không để lại dấu vết.
+    \item \textbf{Tính khả dụng (Availability):} Hệ thống được triển khai trên nền tảng Flask nhẹ, tối ưu hóa truy vấn CSLD đảm bảo dịch vụ luôn sẵn sàng phục vụ người dùng hợp lệ.
 \end{itemize}
 
-Ví dụ chèn hình:
-
+\subsection{Mô hình Phòng thủ chiều sâu (Defense-in-Depth)}
+Thay vì phụ thuộc vào một lớp bảo vệ duy nhất, nhóm áp dụng nguyên lý phòng thủ đa tầng để triệt tiêu các vector tấn công:
 \begin{sodo}[H]
     \centering
-    % Thay thế bằng hình thật nếu có:
-    % \includegraphics[width=0.8\textwidth]{images/so-do-to-chuc.png}
-
-    \fbox{\parbox[c][5cm][c]{0.8\textwidth}{\centering Chèn sơ đồ tổ chức tại đây}}
-
-    \SodoCaption{Tổ chức doanh nghiệp}{Sinh viên tự xây dựng}
-    \label{fig:so-do-to-chuc}
+    \fbox{
+        \parbox[c][4cm][c]{0.8\textwidth}{
+            \centering 
+            \textbf{TẦNG NGOÀI CÙNG:} Xác thực dữ liệu Client-side (\texttt{jquery.validate.js}) \\
+            $\Downarrow$ \\
+            \textbf{TẦNG ỨNG DỤNG:} Kiểm soát quyền truy cập Session \& Khử độc Input (Flask + Jinja2) \\
+            $\Downarrow$ \\
+            \textbf{TẦNG DỮ LIỆU:} Chống SQL Injection (ORM SQLAlchemy) \& Đóng dấu bản quyền (Pillow)
+        }
+    }
+    \SodoCaption{Mô hình phân tầng Phòng thủ chiều sâu của hệ thống}{Nhóm 09 tự xây dựng}
+    \label{fig:defense-in-depth}
 \end{sodo}
 
-\section{Phòng ban thực tập và vị trí công việc}
+\section{Kỹ thuật đóng dấu bản quyền hình ảnh (Watermarking)}
+Watermarking là kỹ thuật nhúng một lượng thông tin nhất định (có thể là logo hoặc chuỗi văn bản định danh) vào tệp tin đa phương tiện gốc một cách công khai hoặc ẩn giấu. 
 
-Sinh viên trình bày các nội dung sau:
-
-\begin{itemize}
-    \item Tên phòng ban tiếp nhận sinh viên thực tập.
-    \item Vị trí thực tập: Intern Developer, Tester, IT Support, Data Analyst, Business Analyst, v.v.
-    \item Người hướng dẫn tại doanh nghiệp nếu có.
-    \item Các nhiệm vụ chính được giao trong quá trình thực tập.
-    \item Môi trường làm việc, công cụ và quy trình làm việc của phòng ban.
-\end{itemize}
+Trong phạm vi bài tập lớn này, nhóm thiết kế module đóng dấu bản quyền động bằng chữ (Text Watermark) chạy chéo góc lặp lại trải đều khắp bức ảnh dựa trên tài khoản đang đăng nhập. Kỹ thuật này sử dụng thư viện Pillow để tính toán lại giá trị RGB của các điểm ảnh tại vị trí chèn chữ, đảm bảo dấu bản quyền bám chặt vào cấu trúc file, không thể bị tẩy xóa bằng các công cụ chỉnh sửa thông thường, từ đó thiết lập khả năng chống chối bỏ (Non-repudiation) cho dữ liệu.

@@ -1,17 +1,34 @@
 \appendix
 \UnnumberedChapter{PHỤ LỤC}
 
-\section*{Phụ lục 1. Hình ảnh minh họa}
+\section*{Phụ lục 1. Hình ảnh minh họa giao diện hệ thống}
 
-Sinh viên chèn hình ảnh minh họa, ảnh chụp màn hình sản phẩm hoặc giao diện hệ thống nếu được phép công bố.
+Dưới đây là khung minh họa không gian hiển thị các giao diện chức năng cốt lõi của hệ thống \textbf{"Secure Watermarked Image Sharing"} phục vụ cho quá trình thực nghiệm đánh giá an toàn thông tin:
 
-\section*{Phụ lục 2. Tài liệu, mã nguồn hoặc liên kết liên quan}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{images/BGchat.png}
+    \caption{Giao diện luồng chat bảo mật thời gian thực trên hệ thống}
+\end{figure}
 
-Sinh viên có thể bổ sung:
+\begin{figure}[H]
+    \centering
+    \fbox{\parbox[c][6cm][c]{0.85\textwidth}{\centering \textit{Ảnh chụp màn hình: Nhật ký ghi nhận hệ thống (System Logs) chặn đứng các cuộc tấn công thử nghiệm SQL Injection và XSS}}}
+    \caption{Giao diện minh chứng tính năng phòng thủ lỗ hổng Web đầu vào}
+\end{figure}
+
+\section*{Phụ lục 2. Liên kết mã nguồn và Tài liệu bàn giao}
+
+Nhóm 09 cung cấp đầy đủ các liên kết lưu trữ và tài liệu kỹ thuật đi kèm để phục vụ cho việc kiểm tra, đánh giá tính toàn vẹn của sản phẩm thực nghiệm:
 
 \begin{itemize}
-    \item Link GitHub/GitLab nếu được phép.
-    \item Tài liệu thiết kế.
-    \item Tài liệu hướng dẫn sử dụng.
-    \item File cài đặt hoặc tài liệu bàn giao.
+    \item \textbf{Liên kết kho lưu trữ mã nguồn (Repository):} \\
+    Sinh viên truy cập kho mã nguồn chính thức của dự án tại đường dẫn: \\
+    \url{https://github.com/nhom09/secure-watermarked-image-sharing}
+    \item \textbf{Tài liệu Đặc tả yêu cầu phần mềm (SRS):} \\
+    Bao gồm sơ đồ Use Case chi tiết, đặc tả luồng dữ liệu kiến trúc phân tầng hệ thống và danh mục mô tả chi tiết các tác nhân tương tác.
+    \item \textbf{Hướng dẫn triển khai cài đặt cục bộ (README):} \\
+    Tài liệu hướng dẫn khởi tạo môi trường ảo Python (\texttt{venv}), cài đặt các gói thư viện phụ thuộc qua \texttt{pip install -r requirements.txt}, cấu hình tệp môi trường ẩn \texttt{.env} và khởi chạy máy chủ Flask Localhost.
+    \item \textbf{Kịch bản kiểm thử (Test Scripts):} \\
+    Hệ thống các chuỗi dữ liệu đầu vào (Payloads) dùng để giả lập các cuộc tấn công SQL Injection và Cross-Site Scripting (XSS) phục vụ kiểm thử tự động.
 \end{itemize}
